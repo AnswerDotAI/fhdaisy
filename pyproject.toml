@@ -18,20 +18,26 @@ dependencies = ['fastcore', 'python-fasthtml']
 Repository = "https://github.com/answerdotai/fhdaisy"
 Documentation = "https://answerdotai.github.io/fhdaisy"
 
-[project.entry-points.nbdev]
-fhdaisy = "fhdaisy._modidx:d"
 
+[project.entry-points.fastship]
+fhdaisy = "fhdaisy._modidx:d"
 [tool.setuptools.dynamic]
 version = {attr = "fhdaisy.__version__"}
 
 [tool.setuptools.packages.find]
 include = ["fhdaisy"]
 
-[tool.nbdev]
-to_meta = ["export"]
-allowed_metadata_keys = ['solveit']
-allowed_cell_metadata_keys = ['solveit_ai']
-custom_sidebar = false
-
 [tool.chkstyle]
 skip_paths = ["_modidx.py"]
+
+[tool.fastship]
+to-meta = ["export"]
+allowed-metadata-keys = ['solveit']
+allowed-cell-metadata-keys = ['solveit_ai']
+math = "dollars"
+title = "fhdaisy"
+site-url = "https://answerdotai.github.io/fhdaisy"
+description = "A FastHTML wrapper for Daisy-UI"
+open-graph = true
+twitter-card = true
+toc = true
