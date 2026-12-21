@@ -33,8 +33,8 @@ def hyphens2camel(x): return ''.join(o.title() for o in x.split('-'))
 hyphens2camel('chat-bubble')
 
 # %% #ae9262da
-_neg_twu_pfxs = set('mt ml mr mb mx my translate rotate scale skew inset top bottom left right z space'.split())
-def _is_neg_twu(x): return x[0]=='-' and len(parts:=x[1:].split('-'))>=2 and parts[0] in _neg_twu_pfxs
+_neg_twu = tuple(f'-{p}-' for p in 'mt ml mr mb mx my translate rotate scale skew inset top bottom left right z space'.split())
+def _is_neg_twu(x): return x.startswith(_neg_twu)
 
 # %% #bc00a517
 def mk_compfn(compcls, tag=None, name=None, xcls='', **compkw):
@@ -43,7 +43,7 @@ def mk_compfn(compcls, tag=None, name=None, xcls='', **compkw):
     compfunc = getattr(fh, tag)
 
     def fn(*c, cls='', **kw):
-        cls = ' '.join(f'{compcls if x[0]=="-" and not _is_neg_twu(x) else ""}{x}' for x in cls.split())
+        cls = ' '.join(compcls+x if x.startswith('-') and not _is_neg_twu(x) else x for x in cls.split())
         return compfunc(*c, cls=f'{compcls} {cls} {xcls}', **compkw, **kw)
 
     fn.__name__ = name
