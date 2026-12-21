@@ -33,13 +33,6 @@ def ChatPair(
     "A question and answer pair as chat bubbles"
     return ChatTurn(q, cls='-start'), ChatTurn(a, cls='-end', bubblecls='-primary')
 
-# %% #a1843ee7
-def mk_dropdown(summary, items, summcls='', cls='', **kw):
-    return Dropdown(
-        fh.Summary(summary, cls=summcls),
-        DropdownContent(*items, cls=f'{cls} menu', **kw)
-    )
-
 # %% #869c1731
 def mk_dropdown(
     summary, # Text for the summary/button
@@ -82,7 +75,7 @@ def mk_accordion_item(title, content, name='accordion', checked=False, cls='', t
 
 # %% #35f6b584
 def mk_accordion(*items, name=None, cls='', itemcls='', titlecls='', contentcls='', itemkw=None, **kw):
-    if not name: name = f'acc-{id(items)}'
+    if not name: name = f'acc-{unqid()}'
     if not itemkw: itemkw={}
     ais = [mk_accordion_item(*o, name=name, checked=i==0, cls=itemcls, titlecls=titlecls, contentcls=contentcls, **itemkw)
         for i,o in enumerate(items)]
