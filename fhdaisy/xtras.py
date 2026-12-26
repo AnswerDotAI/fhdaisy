@@ -21,9 +21,7 @@ def ChatTurn(
     **kw
 ):
     "A `ChatBubble` in a `Chat`, representing one turn in a chat"
-    return Chat(cls=cls, **kw)(
-        ChatBubble(msg, cls=bubblecls)
-    )
+    return Chat(ChatBubble(msg, cls=bubblecls), cls=cls, **kw)
 
 # %% #e862a84f
 def ChatPair(
@@ -58,12 +56,7 @@ def mk_fab(txt, main, items, maincls='-success', btncls='-lg -circle', cls='', *
 
 # %% #9a74afbf
 def mk_swap(on, off, cls='', **kw):
-    return Swap(
-        fh.Input(type='checkbox'),
-        SwapOn(on),
-        SwapOff(off),
-        cls=cls, **kw
-    )
+    return Swap(fh.Input(type='checkbox'), SwapOn(on), SwapOff(off), cls=cls, **kw)
 
 # %% #2d76514b
 def mk_accordion_item(title, content, name='accordion', checked=False, cls='', titlecls='', contentcls='', **kw):

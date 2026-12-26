@@ -316,7 +316,7 @@ A DaisyUI card contains nested elements:
 - An optional `<figure>` for images
 - A `<div>` with class `card-body` for the main content
 - Within the card body:
-  
+
   - An optional `<h2>` with class `card-title`
   - Content paragraphs
   - A `<div>` with class `card-actions` for buttons
