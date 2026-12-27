@@ -57,36 +57,11 @@ Pass the button to the previewer:
 p(c)
 ```
 
-<iframe srcdoc=" &lt;!doctype html&gt;
- &lt;html&gt;
-   &lt;head&gt;
-     &lt;title&gt;FastHTML page&lt;/title&gt;
-     &lt;link rel=&quot;canonical&quot; href=&quot;https://testserver/_8HrMjHAiTWG4vTUItzgUEw&quot;&gt;
-     &lt;meta charset=&quot;utf-8&quot;&gt;
-     &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;
-&lt;script src=&quot;https://cdn.jsdelivr.net/npm/htmx.org@2.0.7/dist/htmx.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;https://cdn.jsdelivr.net/gh/answerdotai/fasthtml-js@1.0.12/fasthtml.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;https://cdn.jsdelivr.net/gh/answerdotai/surreal@main/surreal.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;https://cdn.jsdelivr.net/gh/gnat/css-scope-inline@main/script.js&quot;&gt;&lt;/script&gt;     &lt;link href=&quot;https://cdn.jsdelivr.net/npm/daisyui@5&quot; rel=&quot;stylesheet&quot; type=&quot;text/css&quot;&gt;
-&lt;script src=&quot;https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4&quot;&gt;&lt;/script&gt;&lt;script&gt;
-    function sendmsg() {
-        window.parent.postMessage({height: document.documentElement.offsetHeight}, &#x27;*&#x27;);
-    }
-    window.onload = function() {
-        sendmsg();
-        document.body.addEventListener(&#x27;htmx:afterSettle&#x27;,    sendmsg);
-        document.body.addEventListener(&#x27;htmx:wsAfterMessage&#x27;, sendmsg);
-    };&lt;/script&gt;   &lt;/head&gt;
-   &lt;body&gt;
-     &lt;div class=&quot;max-w-lg &quot;&gt;
-&lt;button class=&quot;btn btn-primary&quot;&gt;Hey there&lt;/button&gt;     &lt;/div&gt;
-   &lt;/body&gt;
- &lt;/html&gt;
-" style="width: 100%; height: auto; border: none;" onload="{
-        let frame = this;
-        window.addEventListener('message', function(e) {
-            if (e.source !== frame.contentWindow) return; // Only proceed if the message is from this iframe
-            if (e.data.height) frame.style.height = (e.data.height+1) + 'px';
-        }, false);
-    }" allow="accelerometer; autoplay; camera; clipboard-read; clipboard-write; display-capture; encrypted-media; fullscreen; gamepad; geolocation; gyroscope; hid; identity-credentials-get; idle-detection; magnetometer; microphone; midi; payment; picture-in-picture; publickey-credentials-get; screen-wake-lock; serial; usb; web-share; xr-spatial-tracking"></iframe>
+```html
+<div class="max-w-lg ">
+<button class="btn btn-primary">Hey there</button></div>
 
+```
 
 ### fhdaisy basics
 
@@ -111,36 +86,11 @@ This renders identically to the previous manual version.
 p(c)
 ```
 
-<iframe srcdoc=" &lt;!doctype html&gt;
- &lt;html&gt;
-   &lt;head&gt;
-     &lt;title&gt;FastHTML page&lt;/title&gt;
-     &lt;link rel=&quot;canonical&quot; href=&quot;https://testserver/_bZU0JtfGTNmXfFUY9ImULQ&quot;&gt;
-     &lt;meta charset=&quot;utf-8&quot;&gt;
-     &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;
-&lt;script src=&quot;https://cdn.jsdelivr.net/npm/htmx.org@2.0.7/dist/htmx.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;https://cdn.jsdelivr.net/gh/answerdotai/fasthtml-js@1.0.12/fasthtml.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;https://cdn.jsdelivr.net/gh/answerdotai/surreal@main/surreal.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;https://cdn.jsdelivr.net/gh/gnat/css-scope-inline@main/script.js&quot;&gt;&lt;/script&gt;     &lt;link href=&quot;https://cdn.jsdelivr.net/npm/daisyui@5&quot; rel=&quot;stylesheet&quot; type=&quot;text/css&quot;&gt;
-&lt;script src=&quot;https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4&quot;&gt;&lt;/script&gt;&lt;script&gt;
-    function sendmsg() {
-        window.parent.postMessage({height: document.documentElement.offsetHeight}, &#x27;*&#x27;);
-    }
-    window.onload = function() {
-        sendmsg();
-        document.body.addEventListener(&#x27;htmx:afterSettle&#x27;,    sendmsg);
-        document.body.addEventListener(&#x27;htmx:wsAfterMessage&#x27;, sendmsg);
-    };&lt;/script&gt;   &lt;/head&gt;
-   &lt;body&gt;
-     &lt;div class=&quot;max-w-lg &quot;&gt;
-&lt;button class=&quot;btn btn-primary &quot;&gt;Hey there&lt;/button&gt;     &lt;/div&gt;
-   &lt;/body&gt;
- &lt;/html&gt;
-" style="width: 100%; height: auto; border: none;" onload="{
-        let frame = this;
-        window.addEventListener('message', function(e) {
-            if (e.source !== frame.contentWindow) return; // Only proceed if the message is from this iframe
-            if (e.data.height) frame.style.height = (e.data.height+1) + 'px';
-        }, false);
-    }" allow="accelerometer; autoplay; camera; clipboard-read; clipboard-write; display-capture; encrypted-media; fullscreen; gamepad; geolocation; gyroscope; hid; identity-credentials-get; idle-detection; magnetometer; microphone; midi; payment; picture-in-picture; publickey-credentials-get; screen-wake-lock; serial; usb; web-share; xr-spatial-tracking"></iframe>
+```html
+<div class="max-w-lg ">
+<button class="btn btn-primary ">Hey there</button></div>
 
+```
 
 DaisyUI input classes follow the same pattern:
 
@@ -154,37 +104,12 @@ Using the full class names:
 p( Input(placeholder='Enter name', cls='input input-bordered') )
 ```
 
-<iframe srcdoc=" &lt;!doctype html&gt;
- &lt;html&gt;
-   &lt;head&gt;
-     &lt;title&gt;FastHTML page&lt;/title&gt;
-     &lt;link rel=&quot;canonical&quot; href=&quot;https://testserver/__MZIf7NKRaWxTqIhVIh4pw&quot;&gt;
-     &lt;meta charset=&quot;utf-8&quot;&gt;
-     &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;
-&lt;script src=&quot;https://cdn.jsdelivr.net/npm/htmx.org@2.0.7/dist/htmx.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;https://cdn.jsdelivr.net/gh/answerdotai/fasthtml-js@1.0.12/fasthtml.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;https://cdn.jsdelivr.net/gh/answerdotai/surreal@main/surreal.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;https://cdn.jsdelivr.net/gh/gnat/css-scope-inline@main/script.js&quot;&gt;&lt;/script&gt;     &lt;link href=&quot;https://cdn.jsdelivr.net/npm/daisyui@5&quot; rel=&quot;stylesheet&quot; type=&quot;text/css&quot;&gt;
-&lt;script src=&quot;https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4&quot;&gt;&lt;/script&gt;&lt;script&gt;
-    function sendmsg() {
-        window.parent.postMessage({height: document.documentElement.offsetHeight}, &#x27;*&#x27;);
-    }
-    window.onload = function() {
-        sendmsg();
-        document.body.addEventListener(&#x27;htmx:afterSettle&#x27;,    sendmsg);
-        document.body.addEventListener(&#x27;htmx:wsAfterMessage&#x27;, sendmsg);
-    };&lt;/script&gt;   &lt;/head&gt;
-   &lt;body&gt;
-     &lt;div class=&quot;max-w-lg &quot;&gt;
-       &lt;input placeholder=&quot;Enter name&quot; class=&quot;input input input-bordered &quot;&gt;
-     &lt;/div&gt;
-   &lt;/body&gt;
- &lt;/html&gt;
-" style="width: 100%; height: auto; border: none;" onload="{
-        let frame = this;
-        window.addEventListener('message', function(e) {
-            if (e.source !== frame.contentWindow) return; // Only proceed if the message is from this iframe
-            if (e.data.height) frame.style.height = (e.data.height+1) + 'px';
-        }, false);
-    }" allow="accelerometer; autoplay; camera; clipboard-read; clipboard-write; display-capture; encrypted-media; fullscreen; gamepad; geolocation; gyroscope; hid; identity-credentials-get; idle-detection; magnetometer; microphone; midi; payment; picture-in-picture; publickey-credentials-get; screen-wake-lock; serial; usb; web-share; xr-spatial-tracking"></iframe>
+```html
+<div class="max-w-lg ">
+  <input placeholder="Enter name" class="input input input-bordered ">
+</div>
 
+```
 
 `Input` supplies the base `input` class. Use `-bordered` as shorthand for `input-bordered`:
 
@@ -192,37 +117,12 @@ p( Input(placeholder='Enter name', cls='input input-bordered') )
 p( Input(placeholder='Enter name', cls='-bordered') )
 ```
 
-<iframe srcdoc=" &lt;!doctype html&gt;
- &lt;html&gt;
-   &lt;head&gt;
-     &lt;title&gt;FastHTML page&lt;/title&gt;
-     &lt;link rel=&quot;canonical&quot; href=&quot;https://testserver/_-ATZYyaFTBeliHkLxG0avw&quot;&gt;
-     &lt;meta charset=&quot;utf-8&quot;&gt;
-     &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;
-&lt;script src=&quot;https://cdn.jsdelivr.net/npm/htmx.org@2.0.7/dist/htmx.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;https://cdn.jsdelivr.net/gh/answerdotai/fasthtml-js@1.0.12/fasthtml.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;https://cdn.jsdelivr.net/gh/answerdotai/surreal@main/surreal.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;https://cdn.jsdelivr.net/gh/gnat/css-scope-inline@main/script.js&quot;&gt;&lt;/script&gt;     &lt;link href=&quot;https://cdn.jsdelivr.net/npm/daisyui@5&quot; rel=&quot;stylesheet&quot; type=&quot;text/css&quot;&gt;
-&lt;script src=&quot;https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4&quot;&gt;&lt;/script&gt;&lt;script&gt;
-    function sendmsg() {
-        window.parent.postMessage({height: document.documentElement.offsetHeight}, &#x27;*&#x27;);
-    }
-    window.onload = function() {
-        sendmsg();
-        document.body.addEventListener(&#x27;htmx:afterSettle&#x27;,    sendmsg);
-        document.body.addEventListener(&#x27;htmx:wsAfterMessage&#x27;, sendmsg);
-    };&lt;/script&gt;   &lt;/head&gt;
-   &lt;body&gt;
-     &lt;div class=&quot;max-w-lg &quot;&gt;
-       &lt;input placeholder=&quot;Enter name&quot; class=&quot;input input-bordered &quot;&gt;
-     &lt;/div&gt;
-   &lt;/body&gt;
- &lt;/html&gt;
-" style="width: 100%; height: auto; border: none;" onload="{
-        let frame = this;
-        window.addEventListener('message', function(e) {
-            if (e.source !== frame.contentWindow) return; // Only proceed if the message is from this iframe
-            if (e.data.height) frame.style.height = (e.data.height+1) + 'px';
-        }, false);
-    }" allow="accelerometer; autoplay; camera; clipboard-read; clipboard-write; display-capture; encrypted-media; fullscreen; gamepad; geolocation; gyroscope; hid; identity-credentials-get; idle-detection; magnetometer; microphone; midi; payment; picture-in-picture; publickey-credentials-get; screen-wake-lock; serial; usb; web-share; xr-spatial-tracking"></iframe>
+```html
+<div class="max-w-lg ">
+  <input placeholder="Enter name" class="input input-bordered ">
+</div>
 
+```
 
 ```python
 print( Alert('Success! Your changes have been saved', cls='-success -soft') )
@@ -238,37 +138,12 @@ DaisyUI creates alerts using the `alert` class on a `<div>` element. Here's the 
 p( Div('This is an important message!', cls='alert alert-info') )
 ```
 
-<iframe srcdoc=" &lt;!doctype html&gt;
- &lt;html&gt;
-   &lt;head&gt;
-     &lt;title&gt;FastHTML page&lt;/title&gt;
-     &lt;link rel=&quot;canonical&quot; href=&quot;https://testserver/_6of-JsHRRPed2hWquMXjrQ&quot;&gt;
-     &lt;meta charset=&quot;utf-8&quot;&gt;
-     &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;
-&lt;script src=&quot;https://cdn.jsdelivr.net/npm/htmx.org@2.0.7/dist/htmx.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;https://cdn.jsdelivr.net/gh/answerdotai/fasthtml-js@1.0.12/fasthtml.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;https://cdn.jsdelivr.net/gh/answerdotai/surreal@main/surreal.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;https://cdn.jsdelivr.net/gh/gnat/css-scope-inline@main/script.js&quot;&gt;&lt;/script&gt;     &lt;link href=&quot;https://cdn.jsdelivr.net/npm/daisyui@5&quot; rel=&quot;stylesheet&quot; type=&quot;text/css&quot;&gt;
-&lt;script src=&quot;https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4&quot;&gt;&lt;/script&gt;&lt;script&gt;
-    function sendmsg() {
-        window.parent.postMessage({height: document.documentElement.offsetHeight}, &#x27;*&#x27;);
-    }
-    window.onload = function() {
-        sendmsg();
-        document.body.addEventListener(&#x27;htmx:afterSettle&#x27;,    sendmsg);
-        document.body.addEventListener(&#x27;htmx:wsAfterMessage&#x27;, sendmsg);
-    };&lt;/script&gt;   &lt;/head&gt;
-   &lt;body&gt;
-     &lt;div class=&quot;max-w-lg &quot;&gt;
-       &lt;div class=&quot;alert alert-info&quot;&gt;This is an important message!&lt;/div&gt;
-     &lt;/div&gt;
-   &lt;/body&gt;
- &lt;/html&gt;
-" style="width: 100%; height: auto; border: none;" onload="{
-        let frame = this;
-        window.addEventListener('message', function(e) {
-            if (e.source !== frame.contentWindow) return; // Only proceed if the message is from this iframe
-            if (e.data.height) frame.style.height = (e.data.height+1) + 'px';
-        }, false);
-    }" allow="accelerometer; autoplay; camera; clipboard-read; clipboard-write; display-capture; encrypted-media; fullscreen; gamepad; geolocation; gyroscope; hid; identity-credentials-get; idle-detection; magnetometer; microphone; midi; payment; picture-in-picture; publickey-credentials-get; screen-wake-lock; serial; usb; web-share; xr-spatial-tracking"></iframe>
+```html
+<div class="max-w-lg ">
+  <div class="alert alert-info">This is an important message!</div>
+</div>
 
+```
 
 `Alert` also creates a `<div>`. Its name comes from the CSS class, rather than an HTML tag. HTML has no `<alert>` element:
 
@@ -276,37 +151,12 @@ p( Div('This is an important message!', cls='alert alert-info') )
 p( Alert('This is an important message!', cls='-info') )
 ```
 
-<iframe srcdoc=" &lt;!doctype html&gt;
- &lt;html&gt;
-   &lt;head&gt;
-     &lt;title&gt;FastHTML page&lt;/title&gt;
-     &lt;link rel=&quot;canonical&quot; href=&quot;https://testserver/_glfh0ZPLQ42hJ7jwI6th6w&quot;&gt;
-     &lt;meta charset=&quot;utf-8&quot;&gt;
-     &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;
-&lt;script src=&quot;https://cdn.jsdelivr.net/npm/htmx.org@2.0.7/dist/htmx.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;https://cdn.jsdelivr.net/gh/answerdotai/fasthtml-js@1.0.12/fasthtml.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;https://cdn.jsdelivr.net/gh/answerdotai/surreal@main/surreal.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;https://cdn.jsdelivr.net/gh/gnat/css-scope-inline@main/script.js&quot;&gt;&lt;/script&gt;     &lt;link href=&quot;https://cdn.jsdelivr.net/npm/daisyui@5&quot; rel=&quot;stylesheet&quot; type=&quot;text/css&quot;&gt;
-&lt;script src=&quot;https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4&quot;&gt;&lt;/script&gt;&lt;script&gt;
-    function sendmsg() {
-        window.parent.postMessage({height: document.documentElement.offsetHeight}, &#x27;*&#x27;);
-    }
-    window.onload = function() {
-        sendmsg();
-        document.body.addEventListener(&#x27;htmx:afterSettle&#x27;,    sendmsg);
-        document.body.addEventListener(&#x27;htmx:wsAfterMessage&#x27;, sendmsg);
-    };&lt;/script&gt;   &lt;/head&gt;
-   &lt;body&gt;
-     &lt;div class=&quot;max-w-lg &quot;&gt;
-       &lt;div class=&quot;alert alert-info &quot;&gt;This is an important message!&lt;/div&gt;
-     &lt;/div&gt;
-   &lt;/body&gt;
- &lt;/html&gt;
-" style="width: 100%; height: auto; border: none;" onload="{
-        let frame = this;
-        window.addEventListener('message', function(e) {
-            if (e.source !== frame.contentWindow) return; // Only proceed if the message is from this iframe
-            if (e.data.height) frame.style.height = (e.data.height+1) + 'px';
-        }, false);
-    }" allow="accelerometer; autoplay; camera; clipboard-read; clipboard-write; display-capture; encrypted-media; fullscreen; gamepad; geolocation; gyroscope; hid; identity-credentials-get; idle-detection; magnetometer; microphone; midi; payment; picture-in-picture; publickey-credentials-get; screen-wake-lock; serial; usb; web-share; xr-spatial-tracking"></iframe>
+```html
+<div class="max-w-lg ">
+  <div class="alert alert-info ">This is an important message!</div>
+</div>
 
+```
 
 ### Multi-part components
 
@@ -334,44 +184,19 @@ p ( Card(
 ) )
 ```
 
-<iframe srcdoc=" &lt;!doctype html&gt;
- &lt;html&gt;
-   &lt;head&gt;
-     &lt;title&gt;FastHTML page&lt;/title&gt;
-     &lt;link rel=&quot;canonical&quot; href=&quot;https://testserver/_2aQWwIExTh_TWhBa-h3ugQ&quot;&gt;
-     &lt;meta charset=&quot;utf-8&quot;&gt;
-     &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;
-&lt;script src=&quot;https://cdn.jsdelivr.net/npm/htmx.org@2.0.7/dist/htmx.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;https://cdn.jsdelivr.net/gh/answerdotai/fasthtml-js@1.0.12/fasthtml.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;https://cdn.jsdelivr.net/gh/answerdotai/surreal@main/surreal.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;https://cdn.jsdelivr.net/gh/gnat/css-scope-inline@main/script.js&quot;&gt;&lt;/script&gt;     &lt;link href=&quot;https://cdn.jsdelivr.net/npm/daisyui@5&quot; rel=&quot;stylesheet&quot; type=&quot;text/css&quot;&gt;
-&lt;script src=&quot;https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4&quot;&gt;&lt;/script&gt;&lt;script&gt;
-    function sendmsg() {
-        window.parent.postMessage({height: document.documentElement.offsetHeight}, &#x27;*&#x27;);
-    }
-    window.onload = function() {
-        sendmsg();
-        document.body.addEventListener(&#x27;htmx:afterSettle&#x27;,    sendmsg);
-        document.body.addEventListener(&#x27;htmx:wsAfterMessage&#x27;, sendmsg);
-    };&lt;/script&gt;   &lt;/head&gt;
-   &lt;body&gt;
-     &lt;div class=&quot;max-w-lg &quot;&gt;
-       &lt;div class=&quot;card w-96 bg-base-100 shadow-sm &quot;&gt;
-&lt;figure&gt;&lt;img src=&quot;https://picsum.photos/seed/fd/400/225&quot;&gt;&lt;/figure&gt;         &lt;div class=&quot;card-body  &quot;&gt;
-           &lt;h2 class=&quot;card-title  &quot;&gt;Card title&lt;/h2&gt;
-           &lt;p&gt;This is a sample card with some content&lt;/p&gt;
-           &lt;div class=&quot;card-actions justify-end &quot;&gt;
-&lt;button class=&quot;btn btn-primary &quot;&gt;Buy Now&lt;/button&gt;           &lt;/div&gt;
-         &lt;/div&gt;
-       &lt;/div&gt;
-     &lt;/div&gt;
-   &lt;/body&gt;
- &lt;/html&gt;
-" style="width: 100%; height: auto; border: none;" onload="{
-        let frame = this;
-        window.addEventListener('message', function(e) {
-            if (e.source !== frame.contentWindow) return; // Only proceed if the message is from this iframe
-            if (e.data.height) frame.style.height = (e.data.height+1) + 'px';
-        }, false);
-    }" allow="accelerometer; autoplay; camera; clipboard-read; clipboard-write; display-capture; encrypted-media; fullscreen; gamepad; geolocation; gyroscope; hid; identity-credentials-get; idle-detection; magnetometer; microphone; midi; payment; picture-in-picture; publickey-credentials-get; screen-wake-lock; serial; usb; web-share; xr-spatial-tracking"></iframe>
+```html
+<div class="max-w-lg ">
+  <div class="card w-96 bg-base-100 shadow-sm ">
+<figure><img src="https://picsum.photos/seed/fd/400/225"></figure>    <div class="card-body  ">
+      <h2 class="card-title  ">Card title</h2>
+      <p>This is a sample card with some content</p>
+      <div class="card-actions justify-end ">
+<button class="btn btn-primary ">Buy Now</button>      </div>
+    </div>
+  </div>
+</div>
 
+```
 
 ### Xtras
 
@@ -391,41 +216,16 @@ p ( Collapse(
 ) )
 ```
 
-<iframe srcdoc=" &lt;!doctype html&gt;
- &lt;html&gt;
-   &lt;head&gt;
-     &lt;title&gt;FastHTML page&lt;/title&gt;
-     &lt;link rel=&quot;canonical&quot; href=&quot;https://testserver/_yHDYllsARciNQyUeXjfHlQ&quot;&gt;
-     &lt;meta charset=&quot;utf-8&quot;&gt;
-     &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;
-&lt;script src=&quot;https://cdn.jsdelivr.net/npm/htmx.org@2.0.7/dist/htmx.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;https://cdn.jsdelivr.net/gh/answerdotai/fasthtml-js@1.0.12/fasthtml.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;https://cdn.jsdelivr.net/gh/answerdotai/surreal@main/surreal.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;https://cdn.jsdelivr.net/gh/gnat/css-scope-inline@main/script.js&quot;&gt;&lt;/script&gt;     &lt;link href=&quot;https://cdn.jsdelivr.net/npm/daisyui@5&quot; rel=&quot;stylesheet&quot; type=&quot;text/css&quot;&gt;
-&lt;script src=&quot;https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4&quot;&gt;&lt;/script&gt;&lt;script&gt;
-    function sendmsg() {
-        window.parent.postMessage({height: document.documentElement.offsetHeight}, &#x27;*&#x27;);
-    }
-    window.onload = function() {
-        sendmsg();
-        document.body.addEventListener(&#x27;htmx:afterSettle&#x27;,    sendmsg);
-        document.body.addEventListener(&#x27;htmx:wsAfterMessage&#x27;, sendmsg);
-    };&lt;/script&gt;   &lt;/head&gt;
-   &lt;body&gt;
-     &lt;div class=&quot;max-w-lg &quot;&gt;
-       &lt;div class=&quot;collapse collapse-arrow border border-base-300 &quot;&gt;
-         &lt;input type=&quot;radio&quot; name=&quot;acc1&quot; checked=&quot;checked&quot;&gt;
-         &lt;div class=&quot;collapse-title font-semibold &quot;&gt;Click to expand&lt;/div&gt;
-         &lt;div class=&quot;collapse-content text-sm &quot;&gt;This is the hidden content&lt;/div&gt;
-       &lt;/div&gt;
-     &lt;/div&gt;
-   &lt;/body&gt;
- &lt;/html&gt;
-" style="width: 100%; height: auto; border: none;" onload="{
-        let frame = this;
-        window.addEventListener('message', function(e) {
-            if (e.source !== frame.contentWindow) return; // Only proceed if the message is from this iframe
-            if (e.data.height) frame.style.height = (e.data.height+1) + 'px';
-        }, false);
-    }" allow="accelerometer; autoplay; camera; clipboard-read; clipboard-write; display-capture; encrypted-media; fullscreen; gamepad; geolocation; gyroscope; hid; identity-credentials-get; idle-detection; magnetometer; microphone; midi; payment; picture-in-picture; publickey-credentials-get; screen-wake-lock; serial; usb; web-share; xr-spatial-tracking"></iframe>
+```html
+<div class="max-w-lg ">
+  <div class="collapse collapse-arrow border border-base-300 ">
+    <input type="radio" name="acc1" checked="checked">
+    <div class="collapse-title font-semibold ">Click to expand</div>
+    <div class="collapse-content text-sm ">This is the hidden content</div>
+  </div>
+</div>
 
+```
 
 `fhdaisy.xtras` provides [`mk_accordion_item`](https://answerdotai.github.io/fhdaisy/xtras.html#mk_accordion_item) to construct those parts:
 
@@ -434,41 +234,16 @@ p (mk_accordion_item('Click to expand', 'This is the hidden content',
     name='acc1', checked=True, cls='-arrow border border-base-300', titlecls='font-semibold'))
 ```
 
-<iframe srcdoc=" &lt;!doctype html&gt;
- &lt;html&gt;
-   &lt;head&gt;
-     &lt;title&gt;FastHTML page&lt;/title&gt;
-     &lt;link rel=&quot;canonical&quot; href=&quot;https://testserver/_3fcwTxUAQCeZVt-zevFrRA&quot;&gt;
-     &lt;meta charset=&quot;utf-8&quot;&gt;
-     &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;
-&lt;script src=&quot;https://cdn.jsdelivr.net/npm/htmx.org@2.0.7/dist/htmx.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;https://cdn.jsdelivr.net/gh/answerdotai/fasthtml-js@1.0.12/fasthtml.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;https://cdn.jsdelivr.net/gh/answerdotai/surreal@main/surreal.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;https://cdn.jsdelivr.net/gh/gnat/css-scope-inline@main/script.js&quot;&gt;&lt;/script&gt;     &lt;link href=&quot;https://cdn.jsdelivr.net/npm/daisyui@5&quot; rel=&quot;stylesheet&quot; type=&quot;text/css&quot;&gt;
-&lt;script src=&quot;https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4&quot;&gt;&lt;/script&gt;&lt;script&gt;
-    function sendmsg() {
-        window.parent.postMessage({height: document.documentElement.offsetHeight}, &#x27;*&#x27;);
-    }
-    window.onload = function() {
-        sendmsg();
-        document.body.addEventListener(&#x27;htmx:afterSettle&#x27;,    sendmsg);
-        document.body.addEventListener(&#x27;htmx:wsAfterMessage&#x27;, sendmsg);
-    };&lt;/script&gt;   &lt;/head&gt;
-   &lt;body&gt;
-     &lt;div class=&quot;max-w-lg &quot;&gt;
-       &lt;div class=&quot;collapse collapse-arrow border border-base-300 &quot;&gt;
-         &lt;input type=&quot;radio&quot; name=&quot;acc1&quot; checked&gt;
-         &lt;div class=&quot;collapse-title font-semibold &quot;&gt;Click to expand&lt;/div&gt;
-         &lt;div class=&quot;collapse-content  &quot;&gt;This is the hidden content&lt;/div&gt;
-       &lt;/div&gt;
-     &lt;/div&gt;
-   &lt;/body&gt;
- &lt;/html&gt;
-" style="width: 100%; height: auto; border: none;" onload="{
-        let frame = this;
-        window.addEventListener('message', function(e) {
-            if (e.source !== frame.contentWindow) return; // Only proceed if the message is from this iframe
-            if (e.data.height) frame.style.height = (e.data.height+1) + 'px';
-        }, false);
-    }" allow="accelerometer; autoplay; camera; clipboard-read; clipboard-write; display-capture; encrypted-media; fullscreen; gamepad; geolocation; gyroscope; hid; identity-credentials-get; idle-detection; magnetometer; microphone; midi; payment; picture-in-picture; publickey-credentials-get; screen-wake-lock; serial; usb; web-share; xr-spatial-tracking"></iframe>
+```html
+<div class="max-w-lg ">
+  <div class="collapse collapse-arrow border border-base-300 ">
+    <input type="radio" name="acc1" checked>
+    <div class="collapse-title font-semibold ">Click to expand</div>
+    <div class="collapse-content  ">This is the hidden content</div>
+  </div>
+</div>
 
+```
 
 [`mk_accordion`](https://answerdotai.github.io/fhdaisy/xtras.html#mk_accordion) builds an accordion from a sequence of items. All xtras helpers use the `mk_` prefix to distinguish them from components that map directly to DaisyUI classes:
 
@@ -487,53 +262,28 @@ p( mk_accordion(*accitems,
         cls='-vertical min-w-md') )
 ```
 
-<iframe srcdoc=" &lt;!doctype html&gt;
- &lt;html&gt;
-   &lt;head&gt;
-     &lt;title&gt;FastHTML page&lt;/title&gt;
-     &lt;link rel=&quot;canonical&quot; href=&quot;https://testserver/_x0MiTJGhTUqNTftdvrTVBQ&quot;&gt;
-     &lt;meta charset=&quot;utf-8&quot;&gt;
-     &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;
-&lt;script src=&quot;https://cdn.jsdelivr.net/npm/htmx.org@2.0.7/dist/htmx.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;https://cdn.jsdelivr.net/gh/answerdotai/fasthtml-js@1.0.12/fasthtml.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;https://cdn.jsdelivr.net/gh/answerdotai/surreal@main/surreal.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;https://cdn.jsdelivr.net/gh/gnat/css-scope-inline@main/script.js&quot;&gt;&lt;/script&gt;     &lt;link href=&quot;https://cdn.jsdelivr.net/npm/daisyui@5&quot; rel=&quot;stylesheet&quot; type=&quot;text/css&quot;&gt;
-&lt;script src=&quot;https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4&quot;&gt;&lt;/script&gt;&lt;script&gt;
-    function sendmsg() {
-        window.parent.postMessage({height: document.documentElement.offsetHeight}, &#x27;*&#x27;);
-    }
-    window.onload = function() {
-        sendmsg();
-        document.body.addEventListener(&#x27;htmx:afterSettle&#x27;,    sendmsg);
-        document.body.addEventListener(&#x27;htmx:wsAfterMessage&#x27;, sendmsg);
-    };&lt;/script&gt;   &lt;/head&gt;
-   &lt;body&gt;
-     &lt;div class=&quot;max-w-lg &quot;&gt;
-       &lt;div class=&quot;join join-vertical min-w-md &quot;&gt;
-         &lt;div class=&quot;collapse collapse-arrow border border-base-300 &quot;&gt;
-           &lt;input type=&quot;radio&quot; name=&quot;acc-132586820290048&quot; checked&gt;
-           &lt;div class=&quot;collapse-title font-semibold &quot;&gt;How do I create an account?&lt;/div&gt;
-           &lt;div class=&quot;collapse-content text-sm &quot;&gt;Click the &quot;Sign Up&quot; button in the top right corner.&lt;/div&gt;
-         &lt;/div&gt;
-         &lt;div class=&quot;collapse collapse-arrow border border-base-300 &quot;&gt;
-           &lt;input type=&quot;radio&quot; name=&quot;acc-132586820290048&quot;&gt;
-           &lt;div class=&quot;collapse-title font-semibold &quot;&gt;I forgot my password&lt;/div&gt;
-           &lt;div class=&quot;collapse-content text-sm &quot;&gt;Click on &quot;Forgot Password&quot; on the login page.&lt;/div&gt;
-         &lt;/div&gt;
-         &lt;div class=&quot;collapse collapse-arrow border border-base-300 &quot;&gt;
-           &lt;input type=&quot;radio&quot; name=&quot;acc-132586820290048&quot;&gt;
-           &lt;div class=&quot;collapse-title font-semibold &quot;&gt;How do I update my profile?&lt;/div&gt;
-           &lt;div class=&quot;collapse-content text-sm &quot;&gt;Go to &quot;My Account&quot; settings and select &quot;Edit Profile&quot;.&lt;/div&gt;
-         &lt;/div&gt;
-       &lt;/div&gt;
-     &lt;/div&gt;
-   &lt;/body&gt;
- &lt;/html&gt;
-" style="width: 100%; height: auto; border: none;" onload="{
-        let frame = this;
-        window.addEventListener('message', function(e) {
-            if (e.source !== frame.contentWindow) return; // Only proceed if the message is from this iframe
-            if (e.data.height) frame.style.height = (e.data.height+1) + 'px';
-        }, false);
-    }" allow="accelerometer; autoplay; camera; clipboard-read; clipboard-write; display-capture; encrypted-media; fullscreen; gamepad; geolocation; gyroscope; hid; identity-credentials-get; idle-detection; magnetometer; microphone; midi; payment; picture-in-picture; publickey-credentials-get; screen-wake-lock; serial; usb; web-share; xr-spatial-tracking"></iframe>
+```html
+<div class="max-w-lg ">
+  <div class="join join-vertical min-w-md ">
+    <div class="collapse collapse-arrow border border-base-300 ">
+      <input type="radio" name="acc-_m76aq5hVTAe6K0kz9fEToQ" checked>
+      <div class="collapse-title font-semibold ">How do I create an account?</div>
+      <div class="collapse-content text-sm ">Click the "Sign Up" button in the top right corner.</div>
+    </div>
+    <div class="collapse collapse-arrow border border-base-300 ">
+      <input type="radio" name="acc-_m76aq5hVTAe6K0kz9fEToQ">
+      <div class="collapse-title font-semibold ">I forgot my password</div>
+      <div class="collapse-content text-sm ">Click on "Forgot Password" on the login page.</div>
+    </div>
+    <div class="collapse collapse-arrow border border-base-300 ">
+      <input type="radio" name="acc-_m76aq5hVTAe6K0kz9fEToQ">
+      <div class="collapse-title font-semibold ">How do I update my profile?</div>
+      <div class="collapse-content text-sm ">Go to "My Account" settings and select "Edit Profile".</div>
+    </div>
+  </div>
+</div>
 
+```
 
 ### Custom functions
 
@@ -565,43 +315,18 @@ This creates the same five-star rating with three stars selected:
 p( mk_rating(5, 3, nm='rating-demo', cls='-sm', itemcls='-star-2 bg-orange-400') )
 ```
 
-<iframe srcdoc=" &lt;!doctype html&gt;
- &lt;html&gt;
-   &lt;head&gt;
-     &lt;title&gt;FastHTML page&lt;/title&gt;
-     &lt;link rel=&quot;canonical&quot; href=&quot;https://testserver/_LNo66vGTTmWXZ5MMpF6RaA&quot;&gt;
-     &lt;meta charset=&quot;utf-8&quot;&gt;
-     &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;
-&lt;script src=&quot;https://cdn.jsdelivr.net/npm/htmx.org@2.0.7/dist/htmx.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;https://cdn.jsdelivr.net/gh/answerdotai/fasthtml-js@1.0.12/fasthtml.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;https://cdn.jsdelivr.net/gh/answerdotai/surreal@main/surreal.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;https://cdn.jsdelivr.net/gh/gnat/css-scope-inline@main/script.js&quot;&gt;&lt;/script&gt;     &lt;link href=&quot;https://cdn.jsdelivr.net/npm/daisyui@5&quot; rel=&quot;stylesheet&quot; type=&quot;text/css&quot;&gt;
-&lt;script src=&quot;https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4&quot;&gt;&lt;/script&gt;&lt;script&gt;
-    function sendmsg() {
-        window.parent.postMessage({height: document.documentElement.offsetHeight}, &#x27;*&#x27;);
-    }
-    window.onload = function() {
-        sendmsg();
-        document.body.addEventListener(&#x27;htmx:afterSettle&#x27;,    sendmsg);
-        document.body.addEventListener(&#x27;htmx:wsAfterMessage&#x27;, sendmsg);
-    };&lt;/script&gt;   &lt;/head&gt;
-   &lt;body&gt;
-     &lt;div class=&quot;max-w-lg &quot;&gt;
-       &lt;div class=&quot;rating rating-sm &quot;&gt;
-         &lt;input type=&quot;radio&quot; checked name=&quot;rating-demo&quot; class=&quot;mask mask-star-2 bg-orange-400 input&quot;&gt;
-         &lt;input type=&quot;radio&quot; checked name=&quot;rating-demo&quot; class=&quot;mask mask-star-2 bg-orange-400 input&quot;&gt;
-         &lt;input type=&quot;radio&quot; checked name=&quot;rating-demo&quot; class=&quot;mask mask-star-2 bg-orange-400 input&quot;&gt;
-         &lt;input type=&quot;radio&quot; name=&quot;rating-demo&quot; class=&quot;mask mask-star-2 bg-orange-400 input&quot;&gt;
-         &lt;input type=&quot;radio&quot; name=&quot;rating-demo&quot; class=&quot;mask mask-star-2 bg-orange-400 input&quot;&gt;
-       &lt;/div&gt;
-     &lt;/div&gt;
-   &lt;/body&gt;
- &lt;/html&gt;
-" style="width: 100%; height: auto; border: none;" onload="{
-        let frame = this;
-        window.addEventListener('message', function(e) {
-            if (e.source !== frame.contentWindow) return; // Only proceed if the message is from this iframe
-            if (e.data.height) frame.style.height = (e.data.height+1) + 'px';
-        }, false);
-    }" allow="accelerometer; autoplay; camera; clipboard-read; clipboard-write; display-capture; encrypted-media; fullscreen; gamepad; geolocation; gyroscope; hid; identity-credentials-get; idle-detection; magnetometer; microphone; midi; payment; picture-in-picture; publickey-credentials-get; screen-wake-lock; serial; usb; web-share; xr-spatial-tracking"></iframe>
+```html
+<div class="max-w-lg ">
+  <div class="rating rating-sm ">
+    <input type="radio" checked name="rating-demo" class="mask mask-star-2 bg-orange-400 input">
+    <input type="radio" checked name="rating-demo" class="mask mask-star-2 bg-orange-400 input">
+    <input type="radio" checked name="rating-demo" class="mask mask-star-2 bg-orange-400 input">
+    <input type="radio" name="rating-demo" class="mask mask-star-2 bg-orange-400 input">
+    <input type="radio" name="rating-demo" class="mask mask-star-2 bg-orange-400 input">
+  </div>
+</div>
 
+```
 
 For other repeated structures, put the component construction in a `mk_` function. Make the parts that vary between uses its parameters.
 
@@ -642,68 +367,43 @@ c = Div(
 ```
 
 ```python
-p(c)
+p(c, height=640)
 ```
 
-<iframe srcdoc=" &lt;!doctype html&gt;
- &lt;html&gt;
-   &lt;head&gt;
-     &lt;title&gt;FastHTML page&lt;/title&gt;
-     &lt;link rel=&quot;canonical&quot; href=&quot;https://testserver/_ugpV4FVDQICiyX5-VNmVCQ&quot;&gt;
-     &lt;meta charset=&quot;utf-8&quot;&gt;
-     &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, viewport-fit=cover&quot;&gt;
-&lt;script src=&quot;https://cdn.jsdelivr.net/npm/htmx.org@2.0.7/dist/htmx.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;https://cdn.jsdelivr.net/gh/answerdotai/fasthtml-js@1.0.12/fasthtml.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;https://cdn.jsdelivr.net/gh/answerdotai/surreal@main/surreal.js&quot;&gt;&lt;/script&gt;&lt;script src=&quot;https://cdn.jsdelivr.net/gh/gnat/css-scope-inline@main/script.js&quot;&gt;&lt;/script&gt;     &lt;link href=&quot;https://cdn.jsdelivr.net/npm/daisyui@5&quot; rel=&quot;stylesheet&quot; type=&quot;text/css&quot;&gt;
-&lt;script src=&quot;https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4&quot;&gt;&lt;/script&gt;&lt;script&gt;
-    function sendmsg() {
-        window.parent.postMessage({height: document.documentElement.offsetHeight}, &#x27;*&#x27;);
-    }
-    window.onload = function() {
-        sendmsg();
-        document.body.addEventListener(&#x27;htmx:afterSettle&#x27;,    sendmsg);
-        document.body.addEventListener(&#x27;htmx:wsAfterMessage&#x27;, sendmsg);
-    };&lt;/script&gt;   &lt;/head&gt;
-   &lt;body&gt;
-     &lt;div class=&quot;max-w-lg &quot;&gt;
-       &lt;div class=&quot;min-h-screen bg-base-200 flex items-center justify-center p-8&quot;&gt;
-         &lt;div class=&quot;card w-96 bg-base-100 shadow-xl &quot;&gt;
-&lt;figure&gt;&lt;img src=&quot;https://picsum.photos/seed/42/400/250&quot;&gt;&lt;/figure&gt;           &lt;div class=&quot;card-body  &quot;&gt;
-             &lt;h2 class=&quot;card-title&quot;&gt;Mountain Adventure&lt;/h2&gt;
-             &lt;div class=&quot;flex gap-2 mb-3 &quot;&gt;
-&lt;span class=&quot;badge badge-primary &quot;&gt;New&lt;/span&gt;&lt;span class=&quot;badge badge-secondary badge-outline &quot;&gt;Featured&lt;/span&gt;&lt;span class=&quot;badge badge-accent badge-soft &quot;&gt;Travel&lt;/span&gt;             &lt;/div&gt;
-             &lt;p&gt;Discover breathtaking mountain trails and scenic vistas on this unforgettable journey.&lt;/p&gt;
-             &lt;div class=&quot;flex items-center gap-3 my-4 &quot;&gt;
-               &lt;div class=&quot;avatar avatar-online &quot;&gt;
-                 &lt;div class=&quot;w-10&quot;&gt;
-&lt;img src=&quot;https://picsum.photos/80/80&quot; class=&quot;rounded-full&quot;&gt;                 &lt;/div&gt;
-               &lt;/div&gt;
-               &lt;div&gt;
-                 &lt;div class=&quot;font-semibold&quot;&gt;Alex Chen&lt;/div&gt;
-                 &lt;div class=&quot;text-sm opacity-50&quot;&gt;2 hours ago&lt;/div&gt;
-               &lt;/div&gt;
-             &lt;/div&gt;
-             &lt;div class=&quot;rating rating-sm &quot;&gt;
-               &lt;input type=&quot;radio&quot; checked name=&quot;rating-demo&quot; class=&quot;mask mask-star-2 bg-orange-400 input&quot;&gt;
-               &lt;input type=&quot;radio&quot; checked name=&quot;rating-demo&quot; class=&quot;mask mask-star-2 bg-orange-400 input&quot;&gt;
-               &lt;input type=&quot;radio&quot; checked name=&quot;rating-demo&quot; class=&quot;mask mask-star-2 bg-orange-400 input&quot;&gt;
-               &lt;input type=&quot;radio&quot; name=&quot;rating-demo&quot; class=&quot;mask mask-star-2 bg-orange-400 input&quot;&gt;
-               &lt;input type=&quot;radio&quot; name=&quot;rating-demo&quot; class=&quot;mask mask-star-2 bg-orange-400 input&quot;&gt;
-             &lt;/div&gt;
-&lt;progress value=&quot;75&quot; max=&quot;100&quot; class=&quot;progress progress-primary progress-sm mt-3 &quot;&gt;&lt;/progress&gt;             &lt;div class=&quot;card-actions justify-end mt-4 &quot;&gt;
-&lt;button class=&quot;btn btn-primary &quot;&gt;Learn More&lt;/button&gt;&lt;button class=&quot;btn  &quot;&gt;Bookmark&lt;/button&gt;             &lt;/div&gt;
-           &lt;/div&gt;
-         &lt;/div&gt;
-       &lt;/div&gt;
-     &lt;/div&gt;
-   &lt;/body&gt;
- &lt;/html&gt;
-" style="width: 100%; height: auto; border: none;" onload="{
-        let frame = this;
-        window.addEventListener('message', function(e) {
-            if (e.source !== frame.contentWindow) return; // Only proceed if the message is from this iframe
-            if (e.data.height) frame.style.height = (e.data.height+1) + 'px';
-        }, false);
-    }" allow="accelerometer; autoplay; camera; clipboard-read; clipboard-write; display-capture; encrypted-media; fullscreen; gamepad; geolocation; gyroscope; hid; identity-credentials-get; idle-detection; magnetometer; microphone; midi; payment; picture-in-picture; publickey-credentials-get; screen-wake-lock; serial; usb; web-share; xr-spatial-tracking"></iframe>
+```html
+<div class="max-w-lg ">
+  <div class="min-h-screen bg-base-200 flex items-center justify-center p-8">
+    <div class="card w-96 bg-base-100 shadow-xl ">
+<figure><img src="https://picsum.photos/seed/42/400/250"></figure>      <div class="card-body  ">
+        <h2 class="card-title">Mountain Adventure</h2>
+        <div class="flex gap-2 mb-3 ">
+<span class="badge badge-primary ">New</span><span class="badge badge-secondary badge-outline ">Featured</span><span class="badge badge-accent badge-soft ">Travel</span>        </div>
+        <p>Discover breathtaking mountain trails and scenic vistas on this unforgettable journey.</p>
+        <div class="flex items-center gap-3 my-4 ">
+          <div class="avatar avatar-online ">
+            <div class="w-10">
+<img src="https://picsum.photos/80/80" class="rounded-full">            </div>
+          </div>
+          <div>
+            <div class="font-semibold">Alex Chen</div>
+            <div class="text-sm opacity-50">2 hours ago</div>
+          </div>
+        </div>
+        <div class="rating rating-sm ">
+          <input type="radio" checked name="rating-demo" class="mask mask-star-2 bg-orange-400 input">
+          <input type="radio" checked name="rating-demo" class="mask mask-star-2 bg-orange-400 input">
+          <input type="radio" checked name="rating-demo" class="mask mask-star-2 bg-orange-400 input">
+          <input type="radio" name="rating-demo" class="mask mask-star-2 bg-orange-400 input">
+          <input type="radio" name="rating-demo" class="mask mask-star-2 bg-orange-400 input">
+        </div>
+<progress value="75" max="100" class="progress progress-primary progress-sm mt-3 "></progress>        <div class="card-actions justify-end mt-4 ">
+<button class="btn btn-primary ">Learn More</button><button class="btn  ">Bookmark</button>        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
+```
 
 ## Next steps
 
