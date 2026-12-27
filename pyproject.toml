@@ -11,8 +11,8 @@ license = "Apache-2.0"
 authors = [{name = "Jeremy Howard", email = "info@fast.ai"}]
 keywords = ['nbdev', 'jupyter', 'notebook', 'python']
 classifiers = ["Natural Language :: English", "Intended Audience :: Developers", "Development Status :: 3 - Alpha", "Programming Language :: Python :: 3", "Programming Language :: Python :: 3 :: Only"]
-dependencies = ['fastcore', 'python-fasthtml']
-version = "0.0.1"
+dependencies = ['fastcore', 'python-fasthtml>=0.15.16']
+version = "0.0.2"
 
 [project.urls]
 Repository = "https://github.com/answerdotai/fhdaisy"

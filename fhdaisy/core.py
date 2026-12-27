@@ -21,11 +21,10 @@ tw_scr = Script(src='https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4')
 daisy_hdrs = (daisy_link, tw_scr)
 
 # %% #46e3e05d
-def mk_previewer(app=None, cls=f'max-w-lg'):
-    xcls = cls
-    if not app: app=FastHTML(hdrs=daisy_hdrs)
-    def p(*c, cls='', **kw):
-        return HTMX(Div(cls=f'{xcls} {cls}')(*c), app=app, host=None, port=None, **kw)
+def mk_previewer(hdrs=daisy_hdrs, cls='max-w-lg'):
+    "Return a notebook previewer with DaisyUI headers and a default container class."
+    base = cls
+    def p(*c, cls='', **kwargs): return preview(Div(*c, cls=f'{base} {cls}'), hdrs=hdrs, **kwargs)
     return p
 
 # %% #3025d200
